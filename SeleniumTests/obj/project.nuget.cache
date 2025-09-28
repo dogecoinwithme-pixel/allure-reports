@@ -1,0 +1,41 @@
+{
+  "version": 2,
+  "dgSpecHash": "uCRDySiSNFo=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\dogeboy\\qa-framework\\SeleniumTests\\SeleniumSampleTest.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\dogeboy\\.nuget\\packages\\microsoft.codecoverage\\17.9.0\\microsoft.codecoverage.17.9.0.nupkg.sha512",
+    "C:\\Users\\dogeboy\\.nuget\\packages\\microsoft.csharp\\4.5.0\\microsoft.csharp.4.5.0.nupkg.sha512",
+    "C:\\Users\\dogeboy\\.nuget\\packages\\microsoft.identitymodel.abstractions\\6.19.0\\microsoft.identitymodel.abstractions.6.19.0.nupkg.sha512",
+    "C:\\Users\\dogeboy\\.nuget\\packages\\microsoft.identitymodel.logging\\6.19.0\\microsoft.identitymodel.logging.6.19.0.nupkg.sha512",
+    "C:\\Users\\dogeboy\\.nuget\\packages\\microsoft.identitymodel.tokens\\6.19.0\\microsoft.identitymodel.tokens.6.19.0.nupkg.sha512",
+    "C:\\Users\\dogeboy\\.nuget\\packages\\microsoft.net.test.sdk\\17.9.0\\microsoft.net.test.sdk.17.9.0.nupkg.sha512",
+    "C:\\Users\\dogeboy\\.nuget\\packages\\microsoft.netcore.platforms\\1.1.0\\microsoft.netcore.platforms.1.1.0.nupkg.sha512",
+    "C:\\Users\\dogeboy\\.nuget\\packages\\microsoft.testplatform.objectmodel\\17.9.0\\microsoft.testplatform.objectmodel.17.9.0.nupkg.sha512",
+    "C:\\Users\\dogeboy\\.nuget\\packages\\microsoft.testplatform.testhost\\17.9.0\\microsoft.testplatform.testhost.17.9.0.nupkg.sha512",
+    "C:\\Users\\dogeboy\\.nuget\\packages\\microsoft.win32.systemevents\\7.0.0\\microsoft.win32.systemevents.7.0.0.nupkg.sha512",
+    "C:\\Users\\dogeboy\\.nuget\\packages\\netstandard.library\\2.0.0\\netstandard.library.2.0.0.nupkg.sha512",
+    "C:\\Users\\dogeboy\\.nuget\\packages\\newtonsoft.json\\13.0.1\\newtonsoft.json.13.0.1.nupkg.sha512",
+    "C:\\Users\\dogeboy\\.nuget\\packages\\nunit\\3.13.3\\nunit.3.13.3.nupkg.sha512",
+    "C:\\Users\\dogeboy\\.nuget\\packages\\nunit3testadapter\\4.5.0\\nunit3testadapter.4.5.0.nupkg.sha512",
+    "C:\\Users\\dogeboy\\.nuget\\packages\\selenium.webdriver\\4.12.1\\selenium.webdriver.4.12.1.nupkg.sha512",
+    "C:\\Users\\dogeboy\\.nuget\\packages\\selenium.webdriver.chromedriver\\124.0.6367.6000\\selenium.webdriver.chromedriver.124.0.6367.6000.nupkg.sha512",
+    "C:\\Users\\dogeboy\\.nuget\\packages\\system.drawing.common\\7.0.0\\system.drawing.common.7.0.0.nupkg.sha512",
+    "C:\\Users\\dogeboy\\.nuget\\packages\\system.reflection.metadata\\1.6.0\\system.reflection.metadata.1.6.0.nupkg.sha512",
+    "C:\\Users\\dogeboy\\.nuget\\packages\\system.security.cryptography.cng\\4.5.0\\system.security.cryptography.cng.4.5.0.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1603",
+      "level": "Warning",
+      "message": "SeleniumSampleTest depends on Selenium.WebDriver.ChromeDriver (>= 124.0.6367) but Selenium.WebDriver.ChromeDriver 124.0.6367 was not found. Selenium.WebDriver.ChromeDriver 124.0.6367.6000 was resolved instead.",
+      "projectPath": "C:\\Users\\dogeboy\\qa-framework\\SeleniumTests\\SeleniumSampleTest.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\dogeboy\\qa-framework\\SeleniumTests\\SeleniumSampleTest.csproj",
+      "libraryId": "Selenium.WebDriver.ChromeDriver",
+      "targetGraphs": [
+        "net6.0"
+      ]
+    }
+  ]
+}

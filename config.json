@@ -1,0 +1,36 @@
+{
+    "email": {
+        "smtp_server": "smtp.gmail.com",
+        "smtp_port": 587,
+        "sender_email": "testautomation2025@gmail.com",
+        "sender_password": "eybpywfdqwltnhyh",
+        "recipients": ["eddiegaines759@gmail.com", "dogecoinwithme@gmail.com"]
+    },
+    "azure": {
+        "organization_url": "https://dev.azure.com/your-org",
+        "project": "your-project",
+        "personal_access_token": "your-pat-token"
+    },
+    "testing": {
+        "timeout": 30000,
+        "retries": 2,
+        "browsers": ["chromium", "firefox", "webkit"],
+        "headless": true
+    },
+    "threat_levels": {
+        "CRITICAL": {"score": 10, "color": "#ff0000"},
+        "HIGH": {"score": 7, "color": "#ff6600"},
+        "MEDIUM": {"score": 5, "color": "#ffaa00"},
+        "LOW": {"score": 3, "color": "#ffff00"},
+        "INFO": {"score": 1, "color": "#00ff00"}
+    },
+    "endpoints": {
+        "api_base": "https://jsonplaceholder.typicode.com",
+        "web_app": "https://example.com",
+        "test_sites": [
+            "https://the-internet.herokuapp.com",
+            "https://reqres.in/api",
+            "https://httpbin.org"
+        ]
+    }
+}

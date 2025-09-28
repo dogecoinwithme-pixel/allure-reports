@@ -1,0 +1,182 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 5,
+    "passes": 5,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-09-07T04:59:44.149Z",
+    "end": "2025-09-07T04:59:46.793Z",
+    "duration": 2644,
+    "testsRegistered": 5,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "420ce2e1-ad62-4c5c-93d3-266afbf2d5c6",
+      "title": "",
+      "fullFile": "cypress\\e2e\\visual-ux.cy.js",
+      "file": "cypress\\e2e\\visual-ux.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "d8579eed-bab0-4233-96f6-5511ef7b7f77",
+          "title": "🎨 Cypress Visual & User Experience Suite",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should capture visual regression screenshots",
+              "fullTitle": "🎨 Cypress Visual & User Experience Suite should capture visual regression screenshots",
+              "timedOut": null,
+              "duration": 1046,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Homepage screenshot\ncy.compareScreenshot('homepage-desktop');\n// Mobile viewport screenshot\ncy.viewport(375, 667);\ncy.compareScreenshot('homepage-mobile');\n// Tablet viewport screenshot\ncy.viewport(768, 1024);\ncy.compareScreenshot('homepage-tablet');\ncy.assessThreatLevel('Visual_Regression', 'PASS', 'Screenshots captured for comparison');",
+              "err": {},
+              "uuid": "38d13089-08ae-4391-a97e-27088e02c521",
+              "parentUUID": "d8579eed-bab0-4233-96f6-5511ef7b7f77",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should test user interaction flows",
+              "fullTitle": "🎨 Cypress Visual & User Experience Suite should test user interaction flows",
+              "timedOut": null,
+              "duration": 185,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Test common user interactions\ncy.get('body').then($body => {\n  let interactionsPossible = 0;\n  // Check for clickable elements\n  if ($body.find('button, a, [onclick]').length > 0) {\n    interactionsPossible++;\n  }\n  // Check for form inputs\n  if ($body.find('input, textarea, select').length > 0) {\n    interactionsPossible++;\n  }\n  // Check for navigation menus\n  if ($body.find('nav, .menu, .navigation').length > 0) {\n    interactionsPossible++;\n  }\n  if (interactionsPossible >= 2) {\n    cy.assessThreatLevel('User_Interaction', 'PASS', `${interactionsPossible} interaction types available`);\n  } else {\n    cy.assessThreatLevel('User_Interaction', 'MEDIUM', 'Limited user interaction options');\n  }\n});",
+              "err": {},
+              "uuid": "f7e0a121-af1e-499f-9efc-78100b288fd0",
+              "parentUUID": "d8579eed-bab0-4233-96f6-5511ef7b7f77",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should validate page loading states",
+              "fullTitle": "🎨 Cypress Visual & User Experience Suite should validate page loading states",
+              "timedOut": null,
+              "duration": 349,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.intercept('**/*', req => {\n  req.reply(res => {\n    // Add artificial delay to test loading states\n    setTimeout(() => res.send(), 100);\n  });\n});\ncy.visit('https://example.com');\n// Check for loading indicators\ncy.get('body').then($body => {\n  const loadingIndicators = $body.find('[class*=\"loading\"], [class*=\"spinner\"], [class*=\"skeleton\"]');\n  if (loadingIndicators.length > 0) {\n    cy.assessThreatLevel('Loading_States', 'PASS', 'Loading indicators present');\n  } else {\n    cy.assessThreatLevel('Loading_States', 'LOW', 'No loading indicators detected');\n  }\n});",
+              "err": {},
+              "uuid": "16e37e5f-2be0-4af3-bff4-9b665dc5fe6d",
+              "parentUUID": "d8579eed-bab0-4233-96f6-5511ef7b7f77",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should test form validation and UX",
+              "fullTitle": "🎨 Cypress Visual & User Experience Suite should test form validation and UX",
+              "timedOut": null,
+              "duration": 338,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get('body').then($body => {\n  const forms = $body.find('form');\n  if (forms.length === 0) {\n    cy.assessThreatLevel('Form_Validation', 'INFO', 'No forms found on page');\n    return;\n  }\n  forms.each((index, form) => {\n    const $form = Cypress.$(form);\n    const requiredInputs = $form.find('input[required], textarea[required], select[required]');\n    const submitButton = $form.find('button[type=\"submit\"], input[type=\"submit\"]');\n    if (requiredInputs.length > 0 && submitButton.length > 0) {\n      cy.assessThreatLevel('Form_Validation', 'PASS', `Form ${index + 1} has proper validation structure`);\n    } else {\n      cy.assessThreatLevel('Form_Validation', 'MEDIUM', `Form ${index + 1} missing validation or submit button`);\n    }\n  });\n});",
+              "err": {},
+              "uuid": "b669a6ef-337d-4a1f-a6fe-46ad25af24be",
+              "parentUUID": "d8579eed-bab0-4233-96f6-5511ef7b7f77",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should check for broken links and resources",
+              "fullTitle": "🎨 Cypress Visual & User Experience Suite should check for broken links and resources",
+              "timedOut": null,
+              "duration": 195,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "let brokenLinks = [];\ncy.get('a[href]').each($link => {\n  const href = $link.attr('href');\n  // Skip external links, anchors, and javascript\n  if (href && !href.startsWith('#') && !href.startsWith('javascript:') && !href.startsWith('mailto:')) {\n    if (href.startsWith('http') && !href.includes(Cypress.config('baseUrl'))) {\n      // External link - skip for now\n      return;\n    }\n    cy.request({\n      url: href,\n      failOnStatusCode: false\n    }).then(response => {\n      if (response.status >= 400) {\n        brokenLinks.push(`${href} (${response.status})`);\n      }\n    });\n  }\n}).then(() => {\n  if (brokenLinks.length > 0) {\n    cy.assessThreatLevel('Broken_Links', 'HIGH', `Broken links found: ${brokenLinks.join(', ')}`);\n  } else {\n    cy.assessThreatLevel('Broken_Links', 'PASS', 'No broken links detected');\n  }\n});",
+              "err": {},
+              "uuid": "8c37227e-f918-4a43-90fd-4bb936507543",
+              "parentUUID": "d8579eed-bab0-4233-96f6-5511ef7b7f77",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "38d13089-08ae-4391-a97e-27088e02c521",
+            "f7e0a121-af1e-499f-9efc-78100b288fd0",
+            "16e37e5f-2be0-4af3-bff4-9b665dc5fe6d",
+            "b669a6ef-337d-4a1f-a6fe-46ad25af24be",
+            "8c37227e-f918-4a43-90fd-4bb936507543"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 2113,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "timestamp": "mmddyyyy_HHMMss"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

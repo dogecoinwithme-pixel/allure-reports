@@ -1,0 +1,225 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 7,
+    "passes": 6,
+    "pending": 0,
+    "failures": 1,
+    "start": "2025-09-06T18:00:22.980Z",
+    "end": "2025-09-06T18:00:54.900Z",
+    "duration": 31920,
+    "testsRegistered": 7,
+    "passPercent": 85.71428571428571,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "8768db12-beaf-462c-b7af-a7493971269b",
+      "title": "",
+      "fullFile": "cypress\\e2e\\quick-validation.cy.js",
+      "file": "cypress\\e2e\\quick-validation.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "8a625bd1-23ec-49be-9445-2f259496f3ad",
+          "title": "🚀 Cypress Quick Validation Suite",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should load example.com successfully",
+              "fullTitle": "🚀 Cypress Quick Validation Suite should load example.com successfully",
+              "timedOut": null,
+              "duration": 235,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('https://example.com');\ncy.get('h1').should('contain', 'Example Domain');\ncy.assessThreatLevel('Page_Load', 'PASS', 'Example.com loaded successfully');",
+              "err": {},
+              "uuid": "2060d8f4-93a8-46b9-9ab9-c3d33c709c0c",
+              "parentUUID": "8a625bd1-23ec-49be-9445-2f259496f3ad",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should validate HTTPS is working",
+              "fullTitle": "🚀 Cypress Quick Validation Suite should validate HTTPS is working",
+              "timedOut": null,
+              "duration": 148,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('https://example.com');\ncy.location('protocol').should('eq', 'https:');\ncy.assessThreatLevel('HTTPS_Security', 'PASS', 'HTTPS protocol enforced');",
+              "err": {},
+              "uuid": "40e01386-96e8-4496-afa1-0bf8784efd56",
+              "parentUUID": "8a625bd1-23ec-49be-9445-2f259496f3ad",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should check page title exists",
+              "fullTitle": "🚀 Cypress Quick Validation Suite should check page title exists",
+              "timedOut": null,
+              "duration": 150,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('https://example.com');\ncy.title().should('not.be.empty');\ncy.title().then(title => {\n  cy.assessThreatLevel('Page_Title', 'PASS', `Page title: ${title}`);\n});",
+              "err": {},
+              "uuid": "3b9f1d90-8fff-480d-84a4-08d238fcc7f9",
+              "parentUUID": "8a625bd1-23ec-49be-9445-2f259496f3ad",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should validate viewport responsiveness",
+              "fullTitle": "🚀 Cypress Quick Validation Suite should validate viewport responsiveness",
+              "timedOut": null,
+              "duration": 294,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const viewports = [{\n  width: 375,\n  height: 667,\n  name: 'Mobile'\n}, {\n  width: 768,\n  height: 1024,\n  name: 'Tablet'\n}, {\n  width: 1920,\n  height: 1080,\n  name: 'Desktop'\n}];\nviewports.forEach(viewport => {\n  cy.viewport(viewport.width, viewport.height);\n  cy.visit('https://example.com');\n  cy.get('h1').should('be.visible');\n});\ncy.assessThreatLevel('Responsive_Design', 'PASS', 'All viewports display correctly');",
+              "err": {},
+              "uuid": "63effbba-33ee-4c9b-ae13-b900ba1e2c48",
+              "parentUUID": "8a625bd1-23ec-49be-9445-2f259496f3ad",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should check for basic accessibility",
+              "fullTitle": "🚀 Cypress Quick Validation Suite should check for basic accessibility",
+              "timedOut": null,
+              "duration": 10241,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('https://example.com');\n// Check for proper heading structure\ncy.get('h1').should('exist');\n// Check for alt text on images (if any)\ncy.get('img').then($imgs => {\n  if ($imgs.length > 0) {\n    cy.get('img').each($img => {\n      cy.wrap($img).should('have.attr', 'alt');\n    });\n  }\n});\ncy.assessThreatLevel('Accessibility_Basic', 'PASS', 'Basic accessibility checks passed');",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 10000ms: Expected to find element: `img`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 10000ms: Expected to find element: `img`, but never found it.\n    at Context.eval (webpack://qa-framework/./cypress/e2e/quick-validation.cy.js:48:7)",
+                "diff": null
+              },
+              "uuid": "3e504224-3253-4483-82f5-f205e6a9e177",
+              "parentUUID": "8a625bd1-23ec-49be-9445-2f259496f3ad",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should monitor page performance",
+              "fullTitle": "🚀 Cypress Quick Validation Suite should monitor page performance",
+              "timedOut": null,
+              "duration": 98,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const startTime = performance.now();\ncy.visit('https://example.com');\ncy.window().then(() => {\n  const loadTime = performance.now() - startTime;\n  if (loadTime < 3000) {\n    cy.assessThreatLevel('Performance_Test', 'PASS', `Page loaded in ${loadTime.toFixed(0)}ms`);\n  } else {\n    cy.assessThreatLevel('Performance_Test', 'FAIL', `Slow load: ${loadTime.toFixed(0)}ms`);\n  }\n});",
+              "err": {},
+              "uuid": "1f4354dd-b7c7-4b6d-ad06-3d3f6b5592e5",
+              "parentUUID": "8a625bd1-23ec-49be-9445-2f259496f3ad",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should test network connectivity",
+              "fullTitle": "🚀 Cypress Quick Validation Suite should test network connectivity",
+              "timedOut": null,
+              "duration": 44,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.request('https://jsonplaceholder.typicode.com/posts/1').then(response => {\n  expect(response.status).to.eq(200);\n  expect(response.body).to.have.property('id', 1);\n  cy.assessThreatLevel('Network_API', 'PASS', 'External API connectivity working');\n});",
+              "err": {},
+              "uuid": "c45a5749-dacd-4534-ae57-41245dc804b6",
+              "parentUUID": "8a625bd1-23ec-49be-9445-2f259496f3ad",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "2060d8f4-93a8-46b9-9ab9-c3d33c709c0c",
+            "40e01386-96e8-4496-afa1-0bf8784efd56",
+            "3b9f1d90-8fff-480d-84a4-08d238fcc7f9",
+            "63effbba-33ee-4c9b-ae13-b900ba1e2c48",
+            "1f4354dd-b7c7-4b6d-ad06-3d3f6b5592e5",
+            "c45a5749-dacd-4534-ae57-41245dc804b6"
+          ],
+          "failures": [
+            "3e504224-3253-4483-82f5-f205e6a9e177"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 11210,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "timestamp": "mmddyyyy_HHMMss"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

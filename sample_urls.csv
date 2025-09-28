@@ -1,0 +1,11 @@
+url,method
+https://httpbin.org/get,GET
+https://jsonplaceholder.typicode.com/posts/1,GET
+https://httpbin.org/post,POST
+https://httpbin.org/put,PUT
+https://httpbin.org/delete,DELETE
+https://jsonplaceholder.typicode.com/users,GET
+https://httpbin.org/status/200,GET
+https://httpbin.org/status/404,GET
+https://httpbin.org/delay/2,GET
+https://api.github.com/users/octocat,GET

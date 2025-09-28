@@ -1,0 +1,26 @@
+TOOLS:
+1. Selenium WebDriver
+2. Playwright
+3. Cypress E2E
+4. API Testing
+5. Azure DevOps
+
+TEST TYPES:
+• SQL Injection
+• NoSQL Injection
+• Command Injection
+• XSS Protection
+• CORS Configuration
+• Authentication Bypass
+• Security Headers
+• Data Exposure
+• Rate Limiting
+• Endpoint Enumeration
+• CAPTCHA Detection
+• Bot Protection Detection
+• Page Performance
+• Responsive Design
+• JavaScript Errors
+• SSL Security
+• Form Functionality
+• API Response Validation

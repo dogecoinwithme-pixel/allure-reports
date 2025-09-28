@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 QA Dashboard V2 | Advanced Analytics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            background: #0a0a0a;
+            color: #00ff00;
+            overflow-x: hidden;
+        }
+        
+        .cyber-header {
+            background: linear-gradient(45deg, #001100, #003300);
+            border-bottom: 2px solid #00ff00;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .cyber-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 255, 0, 0.1) 2px,
+                rgba(0, 255, 0, 0.1) 4px
+            );
+            pointer-events: none;
+        }
+        
+        .cyber-title {
+            font-size: 3em;
+            text-shadow: 0 0 20px #00ff00;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #00ff00; }
+            to { text-shadow: 0 0 30px #00ff00, 0 0 40px #00ff00; }
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .cyber-panel {
+            background: linear-gradient(135deg, #001a00, #002600);
+            border: 1px solid #00ff00;
+            border-radius: 10px;
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+        }
+        
+        .cyber-panel::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            border-radius: 8px;
+        }
+        
+        .panel-title {
+            color: #00ff00;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .heatmap-container {
+            width: 100%;
+            height: 200px;
+            position: relative;
+        }
+        
+        .alert-panel {
+            background: linear-gradient(135deg, #330000, #660000);
+            border: 1px solid #ff0000;
+        }
+        
+        .alert-item {
+            background: rgba(255, 0, 0, 0.1);
+            border-left: 3px solid #ff0000;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+        
+        .health-indicators {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .health-item {
+            text-align: center;
+            padding: 15px;
+            background: rgba(0, 255, 0, 0.1);
+            border: 1px solid #00ff00;
+            border-radius: 8px;
+        }
+        
+        .health-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .health-label {
+            font-size: 0.8em;
+            opacity: 0.8;
+        }
+        
+        .network-topology {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 200px;
+        }
+        
+        .topology-node {
+            width: 80px;
+            height: 80px;
+            border: 2px solid #00ff00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+        
+        .topology-node::before {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            border-radius: 50%;
+            animation: ping 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes ping {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        
+        .chart-container {
+            height: 250px;
+            position: relative;
+        }
+        
+        .metric-bar {
+            background: rgba(0, 255, 0, 0.2);
+            height: 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .metric-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff00, #ffff00, #ff0000);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .metric-label {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.8em;
+            color: #000;
+            font-weight: bold;
+        }
+        
+        .scrolling-text {
+            white-space: nowrap;
+            overflow: hidden;
+            background: rgba(0, 255, 0, 0.1);
+            border-top: 1px solid #00ff00;
+            border-bottom: 1px solid #00ff00;
+            padding: 10px 0;
+            margin: 20px 0;
+        }
+        
+        .scrolling-content {
+            display: inline-block;
+            animation: scroll 15s linear infinite;
+        }
+        
+        @keyframes scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body>
+    <div class="cyber-header">
+        <h1 class="cyber-title">🔥 CYBER QA DASHBOARD V2 🔥</h1>
+        <p>Advanced Threat Detection & Performance Analytics</p>
+    </div>
+    
+    <div class="scrolling-text">
+        <div class="scrolling-content" id="scrollingStatus">
+            SYSTEM STATUS: OPERATIONAL | SCANNING IN PROGRESS | THREAT LEVEL: MONITORING | PERFORMANCE: OPTIMAL
+        </div>
+    </div>
+    
+    <div class="metrics-grid">
+        <!-- Advanced Metrics Chart -->
+        <div class="cyber-panel">
+            <div class="panel-title">📈 Advanced Performance Metrics</div>
+            <div class="chart-container">
+                <canvas id="advancedChart"></canvas>
+            </div>
+        </div>
+        
+        <!-- Security Heatmap -->
+        <div class="cyber-panel">
+            <div class="panel-title">🔥 Security Threat Heatmap</div>
+            <div class="heatmap-container" id="heatmapContainer"></div>
+        </div>
+        
+        <!-- Network Topology -->
+        <div class="cyber-panel">
+            <div class="panel-title">🌐 Network Topology Status</div>
+            <div class="network-topology">
+                <div class="topology-node">
+                    <span>WEB</span>
+                </div>
+                <div class="topology-node">
+                    <span>API</span>
+                </div>
+                <div class="topology-node">
+                    <span>DB</span>
+                </div>
+                <div class="topology-node">
+                    <span>CDN</span>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <div>Endpoints Tested: <span id="endpointsTested">0</span></div>
+                <div>Vulnerabilities: <span id="vulnerabilities">0</span></div>
+            </div>
+        </div>
+        
+        <!-- Real-time Alerts -->
+        <div class="cyber-panel alert-panel">
+            <div class="panel-title" style="color: #ff0000;">🚨 Real-time Alerts</div>
+            <div id="alertsContainer">
+                <div class="alert-item">System initializing...</div>
+            </div>
+        </div>
+        
+        <!-- Performance Bars -->
+        <div class="cyber-panel">
+            <div class="panel-title">⚡ Live Performance Index</div>
+            <div class="metric-bar">
+                <div class="metric-fill" id="responseTimeBar" style="width: 0%"></div>
+                <div class="metric-label">Response Time</div>
+            </div>
+            <div class="metric-bar">
+                <div class="metric-fill" id="throughputBar" style="width: 0%"></div>
+                <div class="metric-label">Throughput</div>
+            </div>
+            <div class="metric-bar">
+                <div class="metric-fill" id="securityBar" style="width: 0%"></div>
+                <div class="metric-label">Security Score</div>
+            </div>
+            <div class="metric-bar">
+                <div class="metric-fill" id="errorRateBar" style="width: 0%"></div>
+                <div class="metric-label">Error Rate</div>
+            </div>
+        </div>
+        
+        <!-- Framework Health Matrix -->
+        <div class="cyber-panel">
+            <div class="panel-title">🔧 Framework Health Matrix</div>
+            <div class="health-indicators" id="healthMatrix">
+                <!-- Dynamic health indicators -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Advanced metrics chart
+        const advancedChart = new Chart(document.getElementById('advancedChart'), {
+            type: 'line',
+            data: {
+                datasets: [
+                    {
+                        label: 'Response Time (ms)',
+                        data: [],
+                        borderColor: '#00ff00',
+                        backgroundColor: 'rgba(0, 255, 0, 0.1)',
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Throughput (req/s)',
+                        data: [],
+                        borderColor: '#ffff00',
+                        backgroundColor: 'rgba(255, 255, 0, 0.1)',
+                        tension: 0.4,
+                        yAxisID: 'y1'
+                    },
+                    {
+                        label: 'Security Score',
+                        data: [],
+                        borderColor: '#ff00ff',
+                        backgroundColor: 'rgba(255, 0, 255, 0.1)',
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { color: '#00ff00' }
+                    }
+                },
+                scales: {
+                    x: {
+                        type: 'category',
+                        ticks: { color: '#00ff00' },
+                        grid: { color: 'rgba(0, 255, 0, 0.2)' }
+                    },
+                    y: {
+                        ticks: { color: '#00ff00' },
+                        grid: { color: 'rgba(0, 255, 0, 0.2)' }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        ticks: { color: '#ffff00' },
+                        grid: { drawOnChartArea: false }
+                    }
+                }
+            }
+        });
+        
+        // Heatmap using D3.js
+        function createHeatmap(data) {
+            const container = d3.select('#heatmapContainer');
+            container.selectAll('*').remove();
+            
+            const width = 280;
+            const height = 200;
+            const cellSize = Math.min(width / 10, height / 10);
+            
+            const svg = container.append('svg')
+                .attr('width', width)
+                .attr('height', height);
+            
+            const colorScale = d3.scaleSequential(d3.interpolateRdYlGn)
+                .domain([1, 100]);
+            
+            svg.selectAll('rect')
+                .data(data)
+                .enter()
+                .append('rect')
+                .attr('x', d => d.x * cellSize)
+                .attr('y', d => d.y * cellSize)
+                .attr('width', cellSize - 1)
+                .attr('height', cellSize - 1)
+                .attr('fill', d => colorScale(d.value))
+                .attr('stroke', '#00ff00')
+                .attr('stroke-width', 0.5);
+        }
+        
+        // Update dashboard
+        function updateDashboardV2() {
+            fetch('/api/v2_data')
+                .then(response => response.json())
+                .then(data => {
+                    // Update advanced chart
+                    if (data.advanced_metrics.response_times.length > 0) {
+                        advancedChart.data.labels = data.advanced_metrics.response_times.map(item => item.time);
+                        advancedChart.data.datasets[0].data = data.advanced_metrics.response_times.map(item => item.value);
+                        advancedChart.data.datasets[1].data = data.advanced_metrics.throughput.map(item => item.value);
+                        advancedChart.data.datasets[2].data = data.advanced_metrics.security_scores.map(item => item.value);
+                        advancedChart.update('none');
+                    }
+                    
+                    // Update heatmap
+                    if (data.heatmap_data.length > 0) {
+                        createHeatmap(data.heatmap_data);
+                    }
+                    
+                    // Update performance bars
+                    const latest = data.advanced_metrics.response_times.slice(-1)[0];
+                    if (latest) {
+                        document.getElementById('responseTimeBar').style.width = (latest.value / 500 * 100) + '%';
+                    }
+                    
+                    const latestThroughput = data.advanced_metrics.throughput.slice(-1)[0];
+                    if (latestThroughput) {
+                        document.getElementById('throughputBar').style.width = (latestThroughput.value / 1000 * 100) + '%';
+                    }
+                    
+                    const latestSecurity = data.advanced_metrics.security_scores.slice(-1)[0];
+                    if (latestSecurity) {
+                        document.getElementById('securityBar').style.width = latestSecurity.value + '%';
+                    }
+                    
+                    const latestError = data.advanced_metrics.error_rates.slice(-1)[0];
+                    if (latestError) {
+                        document.getElementById('errorRateBar').style.width = latestError.value + '%';
+                    }
+                    
+                    // Update network topology
+                    document.getElementById('endpointsTested').textContent = data.network_topology.endpoints_tested;
+                    document.getElementById('vulnerabilities').textContent = data.network_topology.vulnerabilities_found;
+                    
+                    // Update alerts
+                    const alertsDiv = document.getElementById('alertsContainer');
+                    if (data.real_time_alerts.length > 0) {
+                        alertsDiv.innerHTML = data.real_time_alerts.map(alert => 
+                            `<div class="alert-item">
+                                [${alert.time}] ${alert.level}: ${alert.message}
+                            </div>`
+                        ).join('');
+                    }
+                    
+                    // Update health matrix
+                    const healthDiv = document.getElementById('healthMatrix');
+                    healthDiv.innerHTML = Object.entries(data.framework_health).map(([name, health]) => 
+                        `<div class="health-item">
+                            <div class="health-value">${health.health.toFixed(1)}%</div>
+                            <div class="health-label">${name}</div>
+                        </div>`
+                    ).join('');
+                    
+                    // Update scrolling status
+                    const totalTests = data.test_results.length;
+                    const currentTime = new Date().toLocaleTimeString();
+                    document.getElementById('scrollingStatus').textContent = 
+                        `SYSTEM STATUS: OPERATIONAL | TESTS COMPLETED: ${totalTests} | CURRENT TIME: ${currentTime} | FRAMEWORK: ${data.current_framework}`;
+                })
+                .catch(error => console.error('Error fetching V2 data:', error));
+        }
+        
+        // Start updates
+        updateDashboardV2();
+        setInterval(updateDashboardV2, 1000);
+    </script>
+</body>
+</html>

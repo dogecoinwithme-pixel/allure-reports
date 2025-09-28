@@ -1,0 +1,168 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 4,
+    "passes": 3,
+    "pending": 0,
+    "failures": 1,
+    "start": "2025-09-06T17:53:37.842Z",
+    "end": "2025-09-06T17:54:09.614Z",
+    "duration": 31772,
+    "testsRegistered": 4,
+    "passPercent": 75,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "27a81a51-32c9-48e9-8954-4ede624cdfc3",
+      "title": "",
+      "fullFile": "cypress\\e2e\\api-network.cy.js",
+      "file": "cypress\\e2e\\api-network.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "5873f6cd-a610-4bad-890c-6341407f14f7",
+          "title": "🌐 Cypress API & Network Testing Suite",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should test API endpoints with intercepts",
+              "fullTitle": "🌐 Cypress API & Network Testing Suite should test API endpoints with intercepts",
+              "timedOut": null,
+              "duration": 10220,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "// Test JSONPlaceholder API\ncy.interceptAndValidate('GET', '**/posts/1', 'getPost');\ncy.visit('https://jsonplaceholder.typicode.com');\ncy.request('GET', 'https://jsonplaceholder.typicode.com/posts/1').then(response => {\n  if (response.status === 200 && response.body.id === 1) {\n    cy.assessThreatLevel('API_Endpoint_Validation', 'PASS', 'JSONPlaceholder API working correctly');\n  } else {\n    cy.assessThreatLevel('API_Endpoint_Validation', 'FAIL', 'API response invalid');\n  }\n});",
+              "err": {
+                "message": "CypressError: Timed out retrying after 10000ms: `cy.wait()` timed out waiting `10000ms` for the 1st request to the route: `getPost`. No request ever occurred.\n\nhttps://on.cypress.io/wait",
+                "estack": "CypressError: Timed out retrying after 10000ms: `cy.wait()` timed out waiting `10000ms` for the 1st request to the route: `getPost`. No request ever occurred.\n\nhttps://on.cypress.io/wait\n    at cypressErr (https://example.com/__cypress/runner/cypress_runner.js:77664:18)\n    at Object.errByPath (https://example.com/__cypress/runner/cypress_runner.js:77718:10)\n    at checkForXhr (https://example.com/__cypress/runner/cypress_runner.js:138745:84)\n    at <unknown> (https://example.com/__cypress/runner/cypress_runner.js:138771:28)\n    at tryCatcher (https://example.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://example.com/__cypress/runner/cypress_runner.js:4285:29)\n    at whenStable (https://example.com/__cypress/runner/cypress_runner.js:147181:68)\n    at <unknown> (https://example.com/__cypress/runner/cypress_runner.js:147122:14)\n    at tryCatcher (https://example.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise._settlePromiseFromHandler (https://example.com/__cypress/runner/cypress_runner.js:1489:31)\n    at Promise._settlePromise (https://example.com/__cypress/runner/cypress_runner.js:1546:18)\n    at Promise._settlePromise0 (https://example.com/__cypress/runner/cypress_runner.js:1591:10)\n    at Promise._settlePromises (https://example.com/__cypress/runner/cypress_runner.js:1671:18)\n    at Promise._fulfill (https://example.com/__cypress/runner/cypress_runner.js:1615:18)\n    at <unknown> (https://example.com/__cypress/runner/cypress_runner.js:5420:46)\nFrom Your Spec Code:\n    at Context.eval (webpack://qa-framework/./cypress/support/e2e.js:67:5)\n    at wrapped (https://example.com/__cypress/runner/cypress_runner.js:141509:43)",
+                "diff": null
+              },
+              "uuid": "26f36ab5-be86-4ba2-86f6-c20e472d8dd7",
+              "parentUUID": "5873f6cd-a610-4bad-890c-6341407f14f7",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should validate network performance",
+              "fullTitle": "🌐 Cypress API & Network Testing Suite should validate network performance",
+              "timedOut": null,
+              "duration": 166,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const startTime = Date.now();\ncy.request('https://jsonplaceholder.typicode.com/posts').then(response => {\n  const responseTime = Date.now() - startTime;\n  if (responseTime > 5000) {\n    cy.assessThreatLevel('Network_Performance', 'MEDIUM', `Slow API response: ${responseTime}ms`);\n  } else if (responseTime > 2000) {\n    cy.assessThreatLevel('Network_Performance', 'LOW', `Acceptable response time: ${responseTime}ms`);\n  } else {\n    cy.assessThreatLevel('Network_Performance', 'PASS', `Fast response time: ${responseTime}ms`);\n  }\n});",
+              "err": {},
+              "uuid": "8307649e-10b6-4c70-86ce-4e9ddd9843a1",
+              "parentUUID": "5873f6cd-a610-4bad-890c-6341407f14f7",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should test offline scenarios",
+              "fullTitle": "🌐 Cypress API & Network Testing Suite should test offline scenarios",
+              "timedOut": null,
+              "duration": 292,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('https://example.com');\n// Simulate offline condition\ncy.window().then(win => {\n  cy.stub(win.navigator, 'onLine').value(false);\n  cy.window().trigger('offline');\n  // Check if app handles offline gracefully\n  cy.get('body').then($body => {\n    if ($body.text().includes('offline') || $body.text().includes('connection')) {\n      cy.assessThreatLevel('Offline_Handling', 'PASS', 'App shows offline message');\n    } else {\n      cy.assessThreatLevel('Offline_Handling', 'LOW', 'No offline handling detected');\n    }\n  });\n});",
+              "err": {},
+              "uuid": "35dcf92a-a295-421d-a12a-aa0926b796ae",
+              "parentUUID": "5873f6cd-a610-4bad-890c-6341407f14f7",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should validate CORS configurations",
+              "fullTitle": "🌐 Cypress API & Network Testing Suite should validate CORS configurations",
+              "timedOut": null,
+              "duration": 185,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.request({\n  method: 'OPTIONS',\n  url: 'https://jsonplaceholder.typicode.com/posts',\n  headers: {\n    'Origin': 'https://example.com',\n    'Access-Control-Request-Method': 'GET'\n  },\n  failOnStatusCode: false\n}).then(response => {\n  const corsHeaders = response.headers['access-control-allow-origin'];\n  if (corsHeaders && (corsHeaders === '*' || corsHeaders.includes('example.com'))) {\n    cy.assessThreatLevel('CORS_Configuration', 'PASS', 'CORS properly configured');\n  } else {\n    cy.assessThreatLevel('CORS_Configuration', 'MEDIUM', 'CORS may be restrictive');\n  }\n});",
+              "err": {},
+              "uuid": "991c9ce1-27c5-40fe-a186-402070e953ce",
+              "parentUUID": "5873f6cd-a610-4bad-890c-6341407f14f7",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "8307649e-10b6-4c70-86ce-4e9ddd9843a1",
+            "35dcf92a-a295-421d-a12a-aa0926b796ae",
+            "991c9ce1-27c5-40fe-a186-402070e953ce"
+          ],
+          "failures": [
+            "26f36ab5-be86-4ba2-86f6-c20e472d8dd7"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 10863,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "timestamp": "mmddyyyy_HHMMss"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

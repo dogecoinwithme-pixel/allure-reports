@@ -1,0 +1,220 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 7,
+    "passes": 7,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-09-06T14:19:27.116Z",
+    "end": "2025-09-06T14:19:32.713Z",
+    "duration": 5597,
+    "testsRegistered": 7,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "ba5d01a8-2fac-417d-85c7-d0f5700391d2",
+      "title": "",
+      "fullFile": "cypress\\e2e\\security-performance.cy.js",
+      "file": "cypress\\e2e\\security-performance.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "bbaab73c-d964-48c8-a26d-85ed83640910",
+          "title": "🔒 Cypress Security & Performance Suite",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should validate page security headers",
+              "fullTitle": "🔒 Cypress Security & Performance Suite should validate page security headers",
+              "timedOut": null,
+              "duration": 278,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.validateSecurityHeaders('https://example.com');",
+              "err": {},
+              "uuid": "4ab9adae-707c-4f12-9c36-6eeb66eabea3",
+              "parentUUID": "bbaab73c-d964-48c8-a26d-85ed83640910",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should check SSL/TLS configuration",
+              "fullTitle": "🔒 Cypress Security & Performance Suite should check SSL/TLS configuration",
+              "timedOut": null,
+              "duration": 246,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.request('https://example.com').then(response => {\n  if (response.status === 200) {\n    cy.assessThreatLevel('SSL_Configuration', 'PASS', 'HTTPS connection successful');\n  } else {\n    cy.assessThreatLevel('SSL_Configuration', 'FAIL', `HTTP status: ${response.status}`);\n  }\n});",
+              "err": {},
+              "uuid": "f9b43dcf-c834-4aa7-a6cf-a3c99304fffa",
+              "parentUUID": "bbaab73c-d964-48c8-a26d-85ed83640910",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should monitor page performance",
+              "fullTitle": "🔒 Cypress Security & Performance Suite should monitor page performance",
+              "timedOut": null,
+              "duration": 285,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('https://example.com');\ncy.checkPagePerformance(3000); // 3 second threshold",
+              "err": {},
+              "uuid": "8e650ef1-be87-4d93-94dc-c1df7295a077",
+              "parentUUID": "bbaab73c-d964-48c8-a26d-85ed83640910",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should validate cross-browser features",
+              "fullTitle": "🔒 Cypress Security & Performance Suite should validate cross-browser features",
+              "timedOut": null,
+              "duration": 143,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.checkCrossBrowserFeatures();",
+              "err": {},
+              "uuid": "c993bd42-27ca-4aee-a524-a54e7c87289e",
+              "parentUUID": "bbaab73c-d964-48c8-a26d-85ed83640910",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should test mobile responsiveness",
+              "fullTitle": "🔒 Cypress Security & Performance Suite should test mobile responsiveness",
+              "timedOut": null,
+              "duration": 1717,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.checkMobileResponsiveness();",
+              "err": {},
+              "uuid": "8fca544a-aecc-4c3f-aa5e-7eb58b0e6fef",
+              "parentUUID": "bbaab73c-d964-48c8-a26d-85ed83640910",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should check for JavaScript errors",
+              "fullTitle": "🔒 Cypress Security & Performance Suite should check for JavaScript errors",
+              "timedOut": null,
+              "duration": 2327,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "let jsErrors = [];\ncy.window().then(win => {\n  win.addEventListener('error', e => {\n    jsErrors.push(e.message);\n  });\n});\ncy.visit('https://example.com');\ncy.wait(2000);\ncy.then(() => {\n  if (jsErrors.length > 0) {\n    cy.assessThreatLevel('JavaScript_Errors', 'HIGH', `JS errors: ${jsErrors.join(', ')}`);\n  } else {\n    cy.assessThreatLevel('JavaScript_Errors', 'PASS', 'No JavaScript errors detected');\n  }\n});",
+              "err": {},
+              "uuid": "b6429d5e-5167-4c21-931c-22fb18f7e1d0",
+              "parentUUID": "bbaab73c-d964-48c8-a26d-85ed83640910",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should validate accessibility standards",
+              "fullTitle": "🔒 Cypress Security & Performance Suite should validate accessibility standards",
+              "timedOut": null,
+              "duration": 351,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('https://example.com');\ncy.checkAccessibility();",
+              "err": {},
+              "uuid": "926a24b6-1a6e-44b9-836f-338e07cf4434",
+              "parentUUID": "bbaab73c-d964-48c8-a26d-85ed83640910",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "4ab9adae-707c-4f12-9c36-6eeb66eabea3",
+            "f9b43dcf-c834-4aa7-a6cf-a3c99304fffa",
+            "8e650ef1-be87-4d93-94dc-c1df7295a077",
+            "c993bd42-27ca-4aee-a524-a54e7c87289e",
+            "8fca544a-aecc-4c3f-aa5e-7eb58b0e6fef",
+            "b6429d5e-5167-4c21-931c-22fb18f7e1d0",
+            "926a24b6-1a6e-44b9-836f-338e07cf4434"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 5347,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "timestamp": "mmddyyyy_HHMMss"
+      },
+      "version": "6.2.0"
+    }
+  }
+}

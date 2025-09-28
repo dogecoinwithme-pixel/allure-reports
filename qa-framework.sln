@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SecureQATests", "SecureQATests\SecureQATests.csproj", "{F19349F6-C22A-A5CB-693E-CD204B47FADE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SeleniumSampleTest", "SeleniumTests\SeleniumSampleTest.csproj", "{0BC5F6E1-D976-B90C-B637-D9B45EF154CC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F19349F6-C22A-A5CB-693E-CD204B47FADE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F19349F6-C22A-A5CB-693E-CD204B47FADE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F19349F6-C22A-A5CB-693E-CD204B47FADE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F19349F6-C22A-A5CB-693E-CD204B47FADE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0BC5F6E1-D976-B90C-B637-D9B45EF154CC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0BC5F6E1-D976-B90C-B637-D9B45EF154CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0BC5F6E1-D976-B90C-B637-D9B45EF154CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0BC5F6E1-D976-B90C-B637-D9B45EF154CC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A5D3AF82-20A6-40CC-B6DB-DE27278979A1}
+	EndGlobalSection
+EndGlobal

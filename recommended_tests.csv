@@ -1,0 +1,11 @@
+url,method,description
+https://www.starstylezbeautystudio.com,GET,Check if website loads normally
+https://httpbin.org/get,GET,Test API endpoint that always works
+https://httpbin.org/post,POST,Test POST request with JSON
+https://jsonplaceholder.typicode.com/posts/1,GET,Test REST API for blog posts
+https://httpbin.org/status/200,GET,Test endpoint that returns 200 OK
+https://httpbin.org/status/404,GET,Test endpoint that returns 404 Not Found
+https://httpbin.org/delay/1,GET,Test endpoint with 1 second delay
+https://api.github.com/users/github,GET,Test GitHub API
+https://httpbin.org/headers,GET,Test that shows request headers
+https://httpbin.org/user-agent,GET,Test that shows user agent
